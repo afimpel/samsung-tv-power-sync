@@ -12,6 +12,8 @@ Python 3 + systemd. Sin dependencias, sin nube, sin cuenta de Samsung. / No depe
 
 # Español
 
+![La PC prende la TV por la red con Wake-on-LAN y le manda la imagen por HDMI](docs/portada-es.png)
+
 > **Nota:** los nombres de los menús y ajustes de la TV pueden ser distintos de los que figuran acá, según el modelo, el firmware y el idioma.
 
 - [Qué hace](#qué-hace)
@@ -54,6 +56,8 @@ El programa no cambia ningún ajuste de la TV: si la prendés con el control rem
 **Probado con:** Samsung UN43DU7000 (2024) por cable de red, Parrot OS 7 (base Debian 13), NetworkManager, systemd 257, Python 3.13, placa AMD (`amdgpu`). Otros modelos Tizen deberían andar, pero no están probados.
 
 ## Preparar la TV
+
+> **Sugerencia del programador:** conectá la TV por cable de red antes que por Wi-Fi. Yo la tengo así, y es como está probado.
 
 Los nombres y las rutas de los menús cambian según el modelo, el firmware y el idioma.
 
@@ -233,6 +237,8 @@ Para quitar también el permiso, borrá "PC" de la lista de dispositivos de la T
 
 # English
 
+![The PC turns the TV on over the network with Wake-on-LAN and sends video over HDMI](docs/portada-en.png)
+
 > **Note:** TV menu and setting names may differ from the ones shown here, depending on your model, firmware and language.
 
 - [What it does](#what-it-does)
@@ -275,6 +281,8 @@ The program changes no TV settings: when you turn the TV on with its remote, it 
 **Tested with:** Samsung UN43DU7000 (2024) on wired Ethernet, Parrot OS 7 (Debian 13 based), NetworkManager, systemd 257, Python 3.13, AMD GPU (`amdgpu`). Other Tizen models should work but are untested.
 
 ## Preparing the TV
+
+> **Developer's tip:** connect the TV with a network cable rather than Wi-Fi. That's how I have mine, and it's the setup this was tested with.
 
 Menu names and paths vary by model, firmware and language.
 
