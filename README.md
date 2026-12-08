@@ -67,7 +67,7 @@ Además:
 
 - **IP fija:** reservá la IP de la TV en el DHCP del router.
 - **Corriente:** no le cortes la alimentación (por ejemplo, con una zapatilla), porque sin ella no hay Wake-on-LAN.
-- **Entrada HDMI:** anotá qué teclas del control llevan desde la home, recién prendida la TV, hasta la PC. Van en `ordenes`.
+- **Entrada HDMI:** anotá qué teclas del control llevan desde la home, recién prendida la TV, hasta la PC. Van en `keys`.
 
 ### Opcional: desactivar la home en la TV
 
@@ -78,13 +78,13 @@ En *Configuración → Todas las configuraciones → General y privacidad → Op
 - **Iniciar con la pantalla de inicio de Smart Hub** (o "Ejecutar Smart Hub automáticamente").
 - **Ejecutar automáticamente la última aplicación**, si aparece.
 
-Si lo hacés, **dejá `ordenes` vacío**: si no, las teclas se mandan igual, fuera de la home.
+Si lo hacés, **dejá `keys` vacío**: si no, las teclas se mandan igual, fuera de la home.
 
-| | Teclas (`ordenes`) | Desactivar la home |
+| | Teclas (`keys`) | Desactivar la home |
 |---|---|---|
 | Al prenderla con el control remoto | Se ve la home, como siempre | No aparece la home: hay que tocar el botón Home |
 | Entrada al prender la PC | La que elijan las teclas | La última que se usó, que puede no ser la PC |
-| Si Samsung reordena la home | Hay que ajustar `ordenes` | No afecta |
+| Si Samsung reordena la home | Hay que ajustar `keys` | No afecta |
 
 Si la TV la usa más gente, convienen las teclas.
 
@@ -139,21 +139,21 @@ Está en `/etc/tv-samsung.conf`. Se lee en cada uso: no hay que reiniciar nada.
 | `ip` | IP de la TV | `192.168.1.50` |
 | `mac` | MAC de la interfaz que usa la TV (cable o Wi-Fi) | `aa:bb:cc:dd:ee:ff` |
 | `broadcast` | Dirección de broadcast de tu red | `192.168.1.255` |
-| `tv-on` | Prenderla al prender la PC: `si` o `no` | `si` |
-| `tv-off` | Apagarla al apagar la PC: `si` o `no` | `si` |
-| `ordenes` | Teclas que se mandan en la home | `abajo, abajo, ok` |
+| `tv-on` | Prenderla al prender la PC: `yes` o `no` | `yes` |
+| `tv-off` | Apagarla al apagar la PC: `yes` o `no` | `yes` |
+| `keys` | Teclas que se mandan en la home | `down, down, ok` |
 
-`ordenes` acepta, separadas por comas o espacios:
+`keys` acepta, separadas por comas o espacios:
 
 | Palabra | Tecla |
 |---|---|
-| `arriba` `abajo` `izquierda` `derecha` | `KEY_UP` `KEY_DOWN` `KEY_LEFT` `KEY_RIGHT` |
+| `up` `down` `left` `right` | `KEY_UP` `KEY_DOWN` `KEY_LEFT` `KEY_RIGHT` |
 | `ok` | `KEY_ENTER` |
-| `volver` | `KEY_RETURN` |
+| `back` | `KEY_RETURN` |
 | `home` | `KEY_HOME` |
 | cualquier `KEY_*` | tal cual |
 
-Vacío (`ordenes =`) deja la TV en la home. Los comentarios van en su propia línea, con `#`.
+Vacío (`keys =`) deja la TV en la home. Los comentarios van en su propia línea, con `#`.
 
 Después de editar, corré `tv-samsung status`: si hay un error, te dice cuál. Con un error en el archivo, la TV no se prende ni se apaga sola.
 
@@ -174,7 +174,7 @@ Después de editar, corré `tv-samsung status`: si hay un error, te dice cuál. 
 1. Espera hasta 30 s a que aparezca un equipo Samsung en una salida HDMI. Lo reconoce por el fabricante `SAM` en el EDID.
 2. Espera hasta 15 s a tener IP y pregunta a la TV si ya está prendida (`http://IP:8001/api/v2/`, campo `PowerState`).
 3. Manda Wake-on-LAN, por trama Ethernet directa (`0x0842`) y por UDP, hasta que la TV confirme que prendió. Se rinde a los 90 s.
-4. Si estaba apagada, se conecta al control remoto por red (`wss://IP:8002`) y manda `ordenes`, con 0,6 s entre teclas.
+4. Si estaba apagada, se conecta al control remoto por red (`wss://IP:8002`) y manda `keys`, con 0,6 s entre teclas.
 
 **Al apagar la PC**
 1. systemd detiene los servicios en orden inverso. Como este arranca después de la red, se detiene antes de que se caiga.
@@ -197,8 +197,8 @@ sudo journalctl -b -1 -u tv-samsung    # el anterior, incluye su apagado
 |---|---|
 | No se prende | `mac` y `broadcast`; la opción de encendido por red de la TV; que estén en el mismo segmento. Probá con `sudo tv-samsung on` |
 | "la TV no está conectada por HDMI" | `cat /sys/class/drm/card*-HDMI-A-*/status`. Algunas TV dejan de anunciarse cuando están apagadas |
-| Entra a otra cosa | Cambió la home: ajustá `ordenes` |
-| Se queda en la home | Que `ordenes` no esté vacío, y el registro |
+| Entra a otra cosa | Cambió la home: ajustá `keys` |
+| Se queda en la home | Que `keys` no esté vacío, y el registro |
 | "la TV no dio permiso" | Se eligió Denegar o nadie respondió. Permití el equipo "PC" en la lista de dispositivos de la TV y corré `sudo tv-samsung pair /etc/tv-samsung.token` |
 | "Permission denied" con `off` | Va con `sudo`: el token solo lo lee root |
 | No se apaga | Que no haya sido un reinicio, que no hubiera una app en pantalla, y el registro del arranque anterior |
@@ -206,7 +206,7 @@ sudo journalctl -b -1 -u tv-samsung    # el anterior, incluye su apagado
 ## Límites conocidos
 
 - La TV no informa qué entrada está activa. Si al apagar la PC alguien mira TV por aire, TV Plus u otro HDMI, se apaga igual.
-- `ordenes` va por posición: si Samsung reordena la home, hay que ajustarla.
+- `keys` va por posición: si Samsung reordena la home, hay que ajustarla.
 - Cualquier equipo Samsung por HDMI cuenta como la TV, también un monitor.
 - Solo mira salidas HDMI: no DisplayPort ni USB-C.
 - Maneja una sola TV.
@@ -288,7 +288,7 @@ Also:
 
 - **Fixed IP:** reserve the TV's IP address in your router's DHCP settings.
 - **Power:** do not cut the TV's mains power (with a power strip, for example): Wake-on-LAN needs it.
-- **HDMI input:** note which remote keys lead from the home screen, right after the TV turns on, to the PC. They go in `ordenes`.
+- **HDMI input:** note which remote keys lead from the home screen, right after the TV turns on, to the PC. They go in `keys`.
 
 ### Optional: disable the home screen on the TV
 
@@ -299,13 +299,13 @@ Under *Settings → All Settings → General & Privacy → Start Screen Options*
 - **Start with Smart Hub Home** (or "Autorun Smart Hub").
 - **Autorun Last App**, if present.
 
-If you do this, **leave `ordenes` empty**: otherwise the keys are still sent, outside the home screen.
+If you do this, **leave `keys` empty**: otherwise the keys are still sent, outside the home screen.
 
-| | Key presses (`ordenes`) | Home screen disabled |
+| | Key presses (`keys`) | Home screen disabled |
 |---|---|---|
 | Turning it on with the remote | The home screen shows, as usual | No home screen: you have to press the Home button |
 | Input when the PC turns on | Whichever the keys select | The last one used, which may not be the PC |
-| If Samsung rearranges the home screen | `ordenes` needs adjusting | Not affected |
+| If Samsung rearranges the home screen | `keys` needs adjusting | Not affected |
 
 If other people use the TV, key presses are the better choice.
 
@@ -353,31 +353,28 @@ systemctl status tv-samsung
 
 ## Configuration
 
-It lives in `/etc/tv-samsung.conf` and is read on every use: nothing needs restarting. Option names and yes/no values are in Spanish.
+It lives in `/etc/tv-samsung.conf` and is read on every use: nothing needs restarting.
 
 | Option | What it is | Example |
 |---|---|---|
 | `ip` | The TV's IP address | `192.168.1.50` |
 | `mac` | MAC of the interface the TV uses (wired or Wi-Fi) | `aa:bb:cc:dd:ee:ff` |
 | `broadcast` | Your network's broadcast address | `192.168.1.255` |
-| `tv-on` | Turn it on with the PC: `si` (yes) or `no` | `si` |
-| `tv-off` | Turn it off with the PC: `si` (yes) or `no` | `si` |
-| `ordenes` | Keys to send on the home screen | `KEY_DOWN, KEY_DOWN, KEY_ENTER` |
+| `tv-on` | Turn it on with the PC: `yes` or `no` | `yes` |
+| `tv-off` | Turn it off with the PC: `yes` or `no` | `yes` |
+| `keys` | Keys to send on the home screen | `down, down, ok` |
 
-`ordenes` ("commands") accepts these, separated by commas or spaces:
+`keys` accepts these, separated by commas or spaces:
 
-| Word | Meaning | Key |
-|---|---|---|
-| `arriba` | up | `KEY_UP` |
-| `abajo` | down | `KEY_DOWN` |
-| `izquierda` | left | `KEY_LEFT` |
-| `derecha` | right | `KEY_RIGHT` |
-| `ok` | OK | `KEY_ENTER` |
-| `volver` | back | `KEY_RETURN` |
-| `home` | home | `KEY_HOME` |
-| any `KEY_*` | | sent as is |
+| Word | Key |
+|---|---|
+| `up` `down` `left` `right` | `KEY_UP` `KEY_DOWN` `KEY_LEFT` `KEY_RIGHT` |
+| `ok` | `KEY_ENTER` |
+| `back` | `KEY_RETURN` |
+| `home` | `KEY_HOME` |
+| any `KEY_*` | sent as is |
 
-Leaving it empty (`ordenes =`) keeps the TV on the home screen. Comments go on their own line, starting with `#`.
+Leaving it empty (`keys =`) keeps the TV on the home screen. Comments go on their own line, starting with `#`.
 
 After editing, run `tv-samsung status`: it reports any error. While the file has an error, the TV will not turn on or off automatically.
 
@@ -398,7 +395,7 @@ After editing, run `tv-samsung status`: it reports any error. While the file has
 1. It waits up to 30 s for a Samsung device on an HDMI output, recognized by the `SAM` manufacturer ID in the EDID.
 2. It waits up to 15 s for an IP address and asks the TV whether it is already on (`http://IP:8001/api/v2/`, `PowerState` field).
 3. It sends Wake-on-LAN, as a raw Ethernet frame (`0x0842`) and over UDP, until the TV confirms it is on. It gives up after 90 s.
-4. If the TV was off, it connects to the network remote control (`wss://IP:8002`) and sends `ordenes`, 0.6 s apart.
+4. If the TV was off, it connects to the network remote control (`wss://IP:8002`) and sends `keys`, 0.6 s apart.
 
 **When the PC shuts down**
 1. systemd stops services in reverse order. This one starts after the network, so it stops before the network goes down.
@@ -421,8 +418,8 @@ sudo journalctl -b -1 -u tv-samsung    # the previous one, including its shutdow
 |---|---|
 | It does not turn on | `mac` and `broadcast`; the TV's network power-on option; that both are on the same segment. Try `sudo tv-samsung on` |
 | "la TV no está conectada por HDMI" (TV not connected over HDMI) | `cat /sys/class/drm/card*-HDMI-A-*/status`. Some TVs stop announcing themselves when off |
-| It opens something else | The home screen changed: adjust `ordenes` |
-| It stays on the home screen | That `ordenes` is not empty, and the log |
+| It opens something else | The home screen changed: adjust `keys` |
+| It stays on the home screen | That `keys` is not empty, and the log |
 | "la TV no dio permiso" (the TV did not grant permission) | Someone chose Deny, or nobody answered. Allow the "PC" device in the TV's device list and run `sudo tv-samsung pair /etc/tv-samsung.token` |
 | "Permission denied" with `off` | Use `sudo`: only root can read the token |
 | It does not turn off | That it was not a reboot, that no app was on screen, and the previous boot's log |
@@ -430,7 +427,7 @@ sudo journalctl -b -1 -u tv-samsung    # the previous one, including its shutdow
 ## Known limitations
 
 - The TV does not report its active input. If someone is watching broadcast TV, TV Plus or another HDMI input when the PC shuts down, the TV turns off anyway.
-- `ordenes` is positional: if Samsung rearranges the home screen, it needs adjusting.
+- `keys` is positional: if Samsung rearranges the home screen, it needs adjusting.
 - Any Samsung device on HDMI counts as the TV, including a monitor.
 - Only HDMI outputs are checked, not DisplayPort or USB-C.
 - It handles a single TV.

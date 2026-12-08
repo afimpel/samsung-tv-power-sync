@@ -32,19 +32,19 @@ DEFAULTS = {
     "ip": "192.168.1.50",
     "mac": "aa:bb:cc:dd:ee:ff",
     "broadcast": "192.168.1.255",
-    "tv-on": "si",
-    "tv-off": "si",
+    "tv-on": "yes",
+    "tv-off": "yes",
     # En la home, dos abajo y OK elige la PC (HDMI2). Las teclas directas no sirven:
     # KEY_HDMI2 no hace nada y KEY_HDMI rota entre entradas.
-    "ordenes": "abajo, abajo, ok",
+    "keys": "down, down, ok",
 }
 KEYS = {
-    "arriba": "KEY_UP",
-    "abajo": "KEY_DOWN",
-    "izquierda": "KEY_LEFT",
-    "derecha": "KEY_RIGHT",
+    "up": "KEY_UP",
+    "down": "KEY_DOWN",
+    "left": "KEY_LEFT",
+    "right": "KEY_RIGHT",
     "ok": "KEY_ENTER",
-    "volver": "KEY_RETURN",
+    "back": "KEY_RETURN",
     "home": "KEY_HOME",
 }
 TOKEN_FILE = "/etc/tv-samsung.token"
@@ -64,7 +64,7 @@ APPS = {
 
 
 def load_config():
-    global HOST, MAC, BROADCAST, TV_ON, TV_OFF, ORDERS
+    global HOST, MAC, BROADCAST, TV_ON, TV_OFF, HOME_KEYS
     parser = configparser.ConfigParser(interpolation=None)
     try:
         with open(CONFIG_FILE, encoding="utf-8") as f:
@@ -80,8 +80,8 @@ def load_config():
 
     def yes_no(name):
         value = conf[name].lower()
-        if value not in ("si", "sí", "no"):
-            raise ValueError(f"{CONFIG_FILE}: {name} tiene que ser si o no, no {value!r}")
+        if value not in ("yes", "no"):
+            raise ValueError(f"{CONFIG_FILE}: {name} tiene que ser yes o no, no {value!r}")
         return value != "no"
 
     for name in ("ip", "broadcast"):
@@ -93,12 +93,12 @@ def load_config():
         raise ValueError(f"{CONFIG_FILE}: mac inválida: {conf['mac']!r}")
     HOST, MAC, BROADCAST = conf["ip"], conf["mac"], conf["broadcast"]
     TV_ON, TV_OFF = yes_no("tv-on"), yes_no("tv-off")
-    ORDERS = []
-    for word in conf["ordenes"].replace(",", " ").split():
+    HOME_KEYS = []
+    for word in conf["keys"].replace(",", " ").split():
         key = KEYS.get(word.lower(), word.upper())
         if not re.fullmatch(r"KEY_[A-Z0-9_]+", key):
-            raise ValueError(f"{CONFIG_FILE}: orden desconocida: {word!r}")
-        ORDERS.append(key)
+            raise ValueError(f"{CONFIG_FILE}: tecla desconocida: {word!r}")
+        HOME_KEYS.append(key)
 
 
 def hdmi_connected():
@@ -300,10 +300,10 @@ def boot(timeout=30):
         time.sleep(0.1)
     was_off = ip and power_state() != "on"
     on()
-    if was_off and ORDERS:
+    if was_off and HOME_KEYS:
         skip_home()
     elif was_off:
-        print("sin ordenes: la dejo en la home")
+        print("keys vacío: la dejo en la home")
     else:
         print("la TV ya estaba prendida, o no lo sé: no toco nada")
 
@@ -331,15 +331,15 @@ def skip_home(timeout=30):
                 sys.exit(f"no pude saltar la home: {e}")
             time.sleep(0.5)
     print(f"salto la home a los {time.monotonic() - start:.1f}s de prendida", flush=True)
-    for name in ORDERS:
+    for name in HOME_KEYS:
         remote.key(name)
         time.sleep(0.6)
 
 
 def status():
     print(f"IP: {HOST}  MAC: {MAC}  broadcast: {BROADCAST}")
-    print(f"tv-on: {'sí' if TV_ON else 'no'}  tv-off: {'sí' if TV_OFF else 'no'}")
-    print(f"Órdenes: {' '.join(ORDERS) or 'ninguna'}")
+    print(f"tv-on: {'yes' if TV_ON else 'no'}  tv-off: {'yes' if TV_OFF else 'no'}")
+    print(f"keys: {' '.join(HOME_KEYS) or '(vacío)'}")
     print(f"HDMI conectado: {'sí' if hdmi_connected() else 'no'}")
     print(f"PowerState: {power_state()}")
     print(f"App en pantalla: {visible_app() or 'ninguna'}")
