@@ -231,6 +231,8 @@ Para quitar también el permiso, borrá "PC" de la lista de dispositivos de la T
 
 # English
 
+> **Note:** TV menu and setting names may differ from the ones shown here, depending on your model, firmware and language.
+
 - [What it does](#what-it-does)
 - [Requirements](#requirements)
 - [Preparing the TV](#preparing-the-tv)
