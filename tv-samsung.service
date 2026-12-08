@@ -1,0 +1,16 @@
+[Unit]
+Description=Prender y apagar la TV Samsung junto con la PC
+# Sin network-online.target a propósito: el script manda el WoL apenas hay enlace.
+# El orden se invierte al apagar: ExecStop corre antes de que se caiga la red.
+After=network.target NetworkManager.service
+
+[Service]
+Type=exec
+RemainAfterExit=yes
+# "-": si la TV no responde al arrancar, la unidad sigue activa y ExecStop corre igual.
+ExecStart=-/usr/local/bin/tv-samsung boot
+ExecStop=-/usr/local/bin/tv-samsung shutdown
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target
