@@ -78,7 +78,7 @@ En *Configuración → Todas las configuraciones → General y privacidad → Op
 - **Iniciar con la pantalla de inicio de Smart Hub** (o "Ejecutar Smart Hub automáticamente").
 - **Ejecutar automáticamente la última aplicación**, si aparece.
 
-Si lo hacés, **dejá `keys` vacío**: si no, las teclas se mandan igual, fuera de la home.
+Si lo hacés, **poné `keys = disable`**: si no, las teclas se mandan igual, fuera de la home.
 
 | | Teclas (`keys`) | Desactivar la home |
 |---|---|---|
@@ -153,7 +153,7 @@ Está en `/etc/tv-samsung.conf`. Se lee en cada uso: no hay que reiniciar nada.
 | `home` | `KEY_HOME` |
 | cualquier `KEY_*` | tal cual |
 
-Vacío (`keys =`) deja la TV en la home. Los comentarios van en su propia línea, con `#`.
+`keys = disable`, sin otras teclas, no manda nada: es para cuando desactivaste la home de Smart Hub en la TV, o si preferís que quede en la home. Vacío (`keys =`) hace lo mismo. Los comentarios van en su propia línea, con `#`.
 
 Después de editar, corré `tv-samsung status`: si hay un error, te dice cuál. Con un error en el archivo, la TV no se prende ni se apaga sola.
 
@@ -198,7 +198,7 @@ sudo journalctl -b -1 -u tv-samsung    # el anterior, incluye su apagado
 | No se prende | `mac` y `broadcast`; la opción de encendido por red de la TV; que estén en el mismo segmento. Probá con `sudo tv-samsung on` |
 | "la TV no está conectada por HDMI" | `cat /sys/class/drm/card*-HDMI-A-*/status`. Algunas TV dejan de anunciarse cuando están apagadas |
 | Entra a otra cosa | Cambió la home: ajustá `keys` |
-| Se queda en la home | Que `keys` no esté vacío, y el registro |
+| Se queda en la home | Que `keys` no esté en `disable` ni vacío, y el registro |
 | "la TV no dio permiso" | Se eligió Denegar o nadie respondió. Permití el equipo "PC" en la lista de dispositivos de la TV y corré `sudo tv-samsung pair /etc/tv-samsung.token` |
 | "Permission denied" con `off` | Va con `sudo`: el token solo lo lee root |
 | No se apaga | Que no haya sido un reinicio, que no hubiera una app en pantalla, y el registro del arranque anterior |
@@ -299,7 +299,7 @@ Under *Settings → All Settings → General & Privacy → Start Screen Options*
 - **Start with Smart Hub Home** (or "Autorun Smart Hub").
 - **Autorun Last App**, if present.
 
-If you do this, **leave `keys` empty**: otherwise the keys are still sent, outside the home screen.
+If you do this, **set `keys = disable`**: otherwise the keys are still sent, outside the home screen.
 
 | | Key presses (`keys`) | Home screen disabled |
 |---|---|---|
@@ -374,7 +374,7 @@ It lives in `/etc/tv-samsung.conf` and is read on every use: nothing needs resta
 | `home` | `KEY_HOME` |
 | any `KEY_*` | sent as is |
 
-Leaving it empty (`keys =`) keeps the TV on the home screen. Comments go on their own line, starting with `#`.
+`keys = disable`, with no other keys, sends nothing: use it if you turned off the Smart Hub home screen on the TV, or if you prefer to stay on the home screen. Leaving it empty (`keys =`) does the same. Comments go on their own line, starting with `#`.
 
 After editing, run `tv-samsung status`: it reports any error. While the file has an error, the TV will not turn on or off automatically.
 
@@ -419,7 +419,7 @@ sudo journalctl -b -1 -u tv-samsung    # the previous one, including its shutdow
 | It does not turn on | `mac` and `broadcast`; the TV's network power-on option; that both are on the same segment. Try `sudo tv-samsung on` |
 | "la TV no está conectada por HDMI" (TV not connected over HDMI) | `cat /sys/class/drm/card*-HDMI-A-*/status`. Some TVs stop announcing themselves when off |
 | It opens something else | The home screen changed: adjust `keys` |
-| It stays on the home screen | That `keys` is not empty, and the log |
+| It stays on the home screen | That `keys` is not `disable` or empty, and the log |
 | "la TV no dio permiso" (the TV did not grant permission) | Someone chose Deny, or nobody answered. Allow the "PC" device in the TV's device list and run `sudo tv-samsung pair /etc/tv-samsung.token` |
 | "Permission denied" with `off` | Use `sudo`: only root can read the token |
 | It does not turn off | That it was not a reboot, that no app was on screen, and the previous boot's log |

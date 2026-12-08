@@ -94,7 +94,10 @@ def load_config():
     HOST, MAC, BROADCAST = conf["ip"], conf["mac"], conf["broadcast"]
     TV_ON, TV_OFF = yes_no("tv-on"), yes_no("tv-off")
     HOME_KEYS = []
-    for word in conf["keys"].replace(",", " ").split():
+    words = conf["keys"].replace(",", " ").split()
+    if [word.lower() for word in words] == ["disable"]:
+        words = []
+    for word in words:
         key = KEYS.get(word.lower(), word.upper())
         if not re.fullmatch(r"KEY_[A-Z0-9_]+", key):
             raise ValueError(f"{CONFIG_FILE}: tecla desconocida: {word!r}")
@@ -303,7 +306,7 @@ def boot(timeout=30):
     if was_off and HOME_KEYS:
         skip_home()
     elif was_off:
-        print("keys vacío: la dejo en la home")
+        print("keys = disable: no mando teclas")
     else:
         print("la TV ya estaba prendida, o no lo sé: no toco nada")
 
@@ -339,7 +342,7 @@ def skip_home(timeout=30):
 def status():
     print(f"IP: {HOST}  MAC: {MAC}  broadcast: {BROADCAST}")
     print(f"tv-on: {'yes' if TV_ON else 'no'}  tv-off: {'yes' if TV_OFF else 'no'}")
-    print(f"keys: {' '.join(HOME_KEYS) or '(vacío)'}")
+    print(f"keys: {' '.join(HOME_KEYS) or 'disable'}")
     print(f"HDMI conectado: {'sí' if hdmi_connected() else 'no'}")
     print(f"PowerState: {power_state()}")
     print(f"App en pantalla: {visible_app() or 'ninguna'}")
