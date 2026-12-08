@@ -399,4 +399,6 @@ To remove the permission too, delete "PC" from the TV's device list.
 
 ---
 
+Licencia / License: [MIT](LICENSE)
+
 Proyecto no oficial, sin relación con Samsung. / Unofficial project, not affiliated with Samsung.
