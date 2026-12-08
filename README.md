@@ -57,7 +57,7 @@ El programa no cambia ningún ajuste de la TV: si la prendés con el control rem
 
 ## Preparar la TV
 
-> **Sugerencia del programador:** conectá la TV por cable de red antes que por Wi-Fi. Yo la tengo así, y es como está probado.
+> **Sugerencia del programador:** conectá la TV por cable de red antes que por Wi-Fi: es más estable. Yo la tengo así, y es como está probado.
 
 Los nombres y las rutas de los menús cambian según el modelo, el firmware y el idioma.
 
@@ -282,7 +282,7 @@ The program changes no TV settings: when you turn the TV on with its remote, it 
 
 ## Preparing the TV
 
-> **Developer's tip:** connect the TV with a network cable rather than Wi-Fi. That's how I have mine, and it's the setup this was tested with.
+> **Developer's tip:** connect the TV with a network cable rather than Wi-Fi: it's more stable. That's how I have mine, and it's the setup this was tested with.
 
 Menu names and paths vary by model, firmware and language.
 
