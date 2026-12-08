@@ -36,7 +36,7 @@ Python 3 + systemd. Sin dependencias, sin nube, sin cuenta de Samsung. / No depe
 | Suspendés o hibernás la PC | No hace nada |
 | No hay un equipo Samsung conectado por HDMI a la PC | No hace nada |
 
-No cambia ningún ajuste de la TV: si la prendés con el control remoto, se comporta como siempre.
+El programa no cambia ningún ajuste de la TV: si la prendés con el control remoto, se comporta como siempre.
 
 ## Requisitos
 
@@ -53,12 +53,38 @@ No cambia ningún ajuste de la TV: si la prendés con el control remoto, se comp
 
 ## Preparar la TV
 
-Los nombres de los menús cambian según el modelo y el idioma.
+Los nombres y las rutas de los menús cambian según el modelo, el firmware y el idioma.
 
-1. **IP fija:** reservá la IP de la TV en el DHCP del router.
-2. **Encendido por red:** si la TV no responde al Wake-on-LAN, buscá en los ajustes de red o de conexión una opción como *Encender con dispositivo móvil* y activala.
-3. **Permisos:** en el administrador de conexión de dispositivos, la notificación de acceso no puede estar en un modo que rechace todo.
-4. **Entrada HDMI:** anotá qué teclas del control llevan desde la home, recién prendida la TV, hasta la PC. Van en `ordenes`.
+| Ajuste | Dónde está | Valor sugerido |
+|---|---|---|
+| Encender con dispositivo móvil | Configuración → Todas las configuraciones → Conexión → Red → Configuración experta | **Activado**: permite prenderla por red |
+| Notificación de acceso | Configuración → Todas las configuraciones → Conexión → Administrador de dispositivos externos → Administrador de conexión de dispositivos | **Solo la primera vez**. Con "Siempre", el cartel puede volver a salir; no la pongas en "Desactivado" |
+| Lista de dispositivos | En el mismo menú | **"PC" permitido**. Aparece después de instalar |
+
+Además:
+
+- **IP fija:** reservá la IP de la TV en el DHCP del router.
+- **Corriente:** no le cortes la alimentación (por ejemplo, con una zapatilla), porque sin ella no hay Wake-on-LAN.
+- **Entrada HDMI:** anotá qué teclas del control llevan desde la home, recién prendida la TV, hasta la PC. Van en `ordenes`.
+
+### Opcional: desactivar la home en la TV
+
+En vez de que el programa salte la home con teclas, la TV puede arrancar directo en la última entrada usada. No está probado en este proyecto.
+
+En *Configuración → Todas las configuraciones → General y privacidad → Opciones de pantalla de inicio*, desactivá:
+
+- **Iniciar con la pantalla de inicio de Smart Hub** (o "Ejecutar Smart Hub automáticamente").
+- **Ejecutar automáticamente la última aplicación**, si aparece.
+
+Si lo hacés, **dejá `ordenes` vacío**: si no, las teclas se mandan igual, fuera de la home.
+
+| | Teclas (`ordenes`) | Desactivar la home |
+|---|---|---|
+| Al prenderla con el control remoto | Se ve la home, como siempre | No aparece la home: hay que tocar el botón Home |
+| Entrada al prender la PC | La que elijan las teclas | La última que se usó, que puede no ser la PC |
+| Si Samsung reordena la home | Hay que ajustar `ordenes` | No afecta |
+
+Si la TV la usa más gente, convienen las teclas.
 
 ## Instalación
 
@@ -229,7 +255,7 @@ Para quitar también el permiso, borrá "PC" de la lista de dispositivos de la T
 | PC suspends or hibernates | Nothing happens |
 | No Samsung device connected to the PC over HDMI | Nothing happens |
 
-It changes no TV settings: when you turn the TV on with its remote, it behaves as usual.
+The program changes no TV settings: when you turn the TV on with its remote, it behaves as usual.
 
 ## Requirements
 
@@ -246,12 +272,38 @@ It changes no TV settings: when you turn the TV on with its remote, it behaves a
 
 ## Preparing the TV
 
-Menu names vary by model and language.
+Menu names and paths vary by model, firmware and language.
 
-1. **Fixed IP:** reserve the TV's IP address in your router's DHCP settings.
-2. **Power on over the network:** if the TV ignores Wake-on-LAN, look in the network or connection settings for an option such as *Power On with Mobile* and enable it.
-3. **Permissions:** in the device connection manager, access notifications must not be in a mode that rejects everything.
-4. **HDMI input:** note which remote keys lead from the home screen, right after the TV turns on, to the PC. They go in `ordenes`.
+| Setting | Where to find it | Suggested value |
+|---|---|---|
+| Power On with Mobile | Settings → All Settings → Connection → Network → Expert Settings | **On**: allows turning it on over the network |
+| Access Notification | Settings → All Settings → Connection → External Device Manager → Device Connection Manager | **First Time Only**. With "Always", the prompt may come back; do not set it to "Off" |
+| Device List | Same menu | **"PC" allowed**. It shows up after installing |
+
+Also:
+
+- **Fixed IP:** reserve the TV's IP address in your router's DHCP settings.
+- **Power:** do not cut the TV's mains power (with a power strip, for example): Wake-on-LAN needs it.
+- **HDMI input:** note which remote keys lead from the home screen, right after the TV turns on, to the PC. They go in `ordenes`.
+
+### Optional: disable the home screen on the TV
+
+Instead of having the program skip the home screen with key presses, the TV can start directly on the last input used. This is untested in this project.
+
+Under *Settings → All Settings → General & Privacy → Start Screen Options*, turn off:
+
+- **Start with Smart Hub Home** (or "Autorun Smart Hub").
+- **Autorun Last App**, if present.
+
+If you do this, **leave `ordenes` empty**: otherwise the keys are still sent, outside the home screen.
+
+| | Key presses (`ordenes`) | Home screen disabled |
+|---|---|---|
+| Turning it on with the remote | The home screen shows, as usual | No home screen: you have to press the Home button |
+| Input when the PC turns on | Whichever the keys select | The last one used, which may not be the PC |
+| If Samsung rearranges the home screen | `ordenes` needs adjusting | Not affected |
+
+If other people use the TV, key presses are the better choice.
 
 ## Installation
 
