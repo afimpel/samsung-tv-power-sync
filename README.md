@@ -12,6 +12,8 @@ Python 3 + systemd. Sin dependencias, sin nube, sin cuenta de Samsung. / No depe
 
 # Español
 
+> **Nota:** los nombres de los menús y ajustes de la TV pueden ser distintos de los que figuran acá, según el modelo, el firmware y el idioma.
+
 - [Qué hace](#qué-hace)
 - [Requisitos](#requisitos)
 - [Preparar la TV](#preparar-la-tv)
